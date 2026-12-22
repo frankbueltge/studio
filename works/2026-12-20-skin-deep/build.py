@@ -22,6 +22,12 @@ State 3 (session 280, the check) adds and corrects, each pinned the same way:
     its checked words). It corrects state 2's set of four, so decl.json and its siblings are no longer read;
   - the Galapagos after the loss, read by this work from Glynn et al. 2018 and 2009 (GALAPAGOS_AFTER below).
 
+State 4 (session 281, the presentation) adds, each pinned the same way:
+  - the Atelier's Whose Call, state 4, at commit 7af967b (data/work.json: the same nine calls and ruling, and which of the
+    calls name a time by which the loss will have come);
+  - the Field's reading 110, at commit 4aaed89 (codes110.json: what each call rests on, a line, a cause or dead coral;
+    results110.json: the network's counts of reefs with nine tenths of their corals lost, the test within a summer).
+
 Writes:
   pixels.js   the Field's pixels107.js, byte for byte (the page reads it as window.PIX107)
   data.js     window.SKIN: the counts this page prints, recounted here from the bitsets and held against results107.json
@@ -45,7 +51,9 @@ FIELD2 = '47bdc284f3bac107e924dfd754f3381d49d5ba3b'
 BASE2 = f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD2}/artifacts/cycle-022/the-sign-and-the-loss/'
 FIELD3 = '9ba60d82226ae6ef7b28f26f4b01d94d495c5b98'
 BASE3 = f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD3}/artifacts/cycle-022/the-sign-and-the-loss/'
-ATELIER_COMMIT = 'd5942f7f0ef2ff79dacccf3578e40bca32df8827'
+FIELD4 = '4aaed898958def1f6af5ebd87cce9c883d1915d6'
+BASE4 = f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD4}/artifacts/cycle-022/the-sign-and-the-loss/'
+ATELIER_COMMIT = '7af967b8f9f45ba0b4463db6de13ed5c37fe1967'
 ATELIER = f'https://raw.githubusercontent.com/frankbueltge/ulysses/{ATELIER_COMMIT}/artifacts/cycle-022/whose-call/data/'
 SRC = {
     'pixels107': BASE + 'pixels107.js',
@@ -57,6 +65,7 @@ SRC = {
     # server is closed to addresses outside Australia (its notice of 22 December 2026: until 5 January 2027)
     'state2': 'https://raw.githubusercontent.com/frankbueltge/studio/8842698078660ada1788345cab7e01bdf1b0b662/works/2026-12-20-skin-deep/data.js',
     'results109': BASE3 + 'results109.json', 'whosecall': ATELIER + 'work.json',
+    'codes110': BASE4 + 'codes110.json', 'results110': BASE4 + 'results110.json',
 }
 PINNED = {
     'pixels107': 'e25e0f5bdce5db2ba802eab421067aa57f59c93b292f734714c9531b4dac6c7c',
@@ -65,14 +74,20 @@ PINNED = {
     'results108': '0a1f1a6285d2afdeb59b3e2562c36bed5a2eccaaf68370abc5b900c72a168d09',
     'state2': '5ded422f2c4f3a87e50de87faeb8ed97ef692331989233ac54e8970a8fedcf55',
     'results109': 'd3b10f50ec1468548e175d775f751fcfeedd36a27b11f63777211b628c0ce588',
-    'whosecall': '93360824f364aac70c75167489e18b1bc7f2929e40e8ae0468ac5fefb7c74c96',
+    'whosecall': 'da25c86747124d128a60656c9bc380546b4701dc5b6f79ee80d1ebddcbb12415',
+    'codes110': '3b26ec1e30900e53f4b3918a343fd52e291850b8fc71264d43d27466aa1573cb',
+    'results110': 'db49757096f2573d0c2529709f1e26ae7d20fb6c9b740d85c31162ff2774d553',
 }
 # the sector outlines: a hash of their properties and geometry, sorted by sector (the reply's bytes carry a time stamp)
 SECTORS_FEATURES = 'b1e40d479d2f68856c6e36e49049f18f862082f1b77fdaef1d0074b72d6a08d0'
 # a box around the Galapagos Islands, drawn by this work: the reef cells inside it carry the archipelago's record
 GALAPAGOS_BOX = {'lat': (-1.8, 1.8), 'lon': (-92.2, -89.0)}
-# the calls this work lets fall: every call of Whose Call, state 3, by its words for the call itself, and the one ruling
+# the calls this work lets fall: every call of Whose Call, states 3 and 4, by its words for the call itself, and the one ruling
 CALLS = ['OR01', 'GH05', 'VE09', 'BR12', 'OBIT', 'GC18', 'EA20', 'PK25', 'GTP25']
+# the two calls that name a time (the Atelier's terms_of_calls): the words, and the years they are read as here. Ormond's
+# are his own; Bradbury's "human generation" carries no number, and twenty to thirty years is this work's reading of it
+TERMS = {'OR01': {'words': '30 to 50 years', 'lo': 30, 'hi': 50, 'given': True},
+         'BR12': {'words': 'within a human generation', 'lo': 20, 'hi': 30, 'given': False}}
 # what the literature says became of the Galapagos reefs, read on 2026-12-22 through a web extraction service (not hashed);
 # the abstract of Glynn et al. 2018 also directly, from PubMed (PMID 30041369)
 GALAPAGOS_AFTER = {
@@ -181,7 +196,7 @@ def below(pix):
     assert res['counts']['ge90_any'] == ['C14', 'C15', 'C16']
     # the calls and the ruling, each with the words the Atelier checked
     wc = json.loads(get('whosecall')[0])
-    assert wc['state'] == 3 and [c['id'] for c in wc['calls'] if not c.get('context')] == CALLS, [c['id'] for c in wc['calls']]
+    assert wc['state'] == 4 and [c['id'] for c in wc['calls'] if not c.get('context')] == CALLS, [c['id'] for c in wc['calls']]
     found = wc['quotes_found'] + wc['quotes_more'] + wc['quotes_check']
     calls = []
     for c in [c for c in wc['calls'] if not c.get('context')] + [wc['ruling']]:
@@ -193,6 +208,26 @@ def below(pix):
                       'kind': 'ruling' if c is wc['ruling'] else 'call', 'says': c.get('says', []), 'doc': doc['cite'], 'url': doc['url'],
                       'checked': 'against a hashed copy' if chk['found'] is True else 'read through an extraction service, not hashed'})
     assert len(calls) == 10 and calls[0]['said'] == '2001-09-06'
+    # what each call rests on (the Field), and the two that name a time (the Atelier)
+    c110, r110 = json.loads(get('codes110')[0]), json.loads(get('results110')[0])
+    rests = {{'OB16': 'OBIT'}.get(c['id'], c['id']): c for c in c110['calls']}
+    assert sorted(rests) == sorted(CALLS) and r110['agreement']['same'] == r110['agreement']['n'] == 9
+    assert {k: v['rests'] for k, v in rests.items()} == wc['field110']['rests'] and r110['rests'] == {'line': 4, 'cause': 2, 'coral': 3}
+    assert sorted(wc['terms_of_calls']) == sorted(TERMS)
+    for c in calls:
+        if c['kind'] == 'call':
+            c['rests'], c['of'] = rests[c['id']]['rests'], rests[c['id']]['of']
+        if c['id'] in TERMS:
+            t, a = TERMS[c['id']], wc['terms_of_calls'][c['id']]
+            assert t['words'] in c['text'] and t['words'] in a['text']
+            if t['given']:
+                assert (int(c['said'][:4]) + t['lo'], int(c['said'][:4]) + t['hi']) == (a['from'], a['to'])
+            else:
+                assert a['from'] is None and a['to'] is None
+            c['term'] = t
+    assert [c['id'] for c in calls if c.get('rests') == 'cause'] == list(TERMS), 'the two that name a time are the two that rest on a cause'
+    counted = {a[0]: a[1] for a in r110['counted_at_90']}
+    assert counted[2004] == 20 and counted[2008] == 19
     # the heat over each sector: the share of its cells at bleaching level, recounted here and held against study 109
     r109 = json.loads(get('results109')[0])
     s109 = {s['code']: s for s in r109['sectors']}
@@ -221,9 +256,12 @@ def below(pix):
         'red_list': {'low': r109['reef_area']['assessed']['low'], 'high': r109['reef_area']['assessed']['high'], 'n': r109['reef_area']['n']},
         'world_2024': r109['world']['to_2024'],
         'calls': calls,
+        'counted_at_90': counted,
+        'within_summer': {'rho': r110['within']['rho_within'], 'ci': r110['within']['ci_within'], 'summers': r110['within']['summers'], 'n': r110['within']['n']},
         'pins': {'field_commit_108': FIELD2, 'results108': PINNED['results108'], 'sectors_features': SECTORS_FEATURES,
                  'field_commit_109': FIELD3, 'results109': PINNED['results109'],
-                 'atelier_commit': ATELIER_COMMIT, 'whosecall': PINNED['whosecall']},
+                 'atelier_commit': ATELIER_COMMIT, 'whosecall': PINNED['whosecall'],
+                 'field_commit_110': FIELD4, 'codes110': PINNED['codes110'], 'results110': PINNED['results110']},
     }
 
 
