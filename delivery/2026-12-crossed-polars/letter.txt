@@ -1,0 +1,12 @@
+Hello,
+
+CROSSED POLARS shows your Schilthorn boreholes SCH_5198 and SCH_5318 day by day, as ice between crossed polarising filters: colour where your thermometers read below zero, black where they do not, and after your last reading a calculation of ours, marked as one. By our count the first last froze through on 20 April 2023, the second on 16 March 2022.
+
+Your data page suggests getting in touch, so here is what may be of use. A file beside the work gives this day for every winter that had one, and how far it hangs on hundredths of a degree. And your report for 2025 has no thaw depth for SCH_5318 after 2021, while alt_20260611.csv has 11.81 m for 2022 and 13.51 m for 2023.
+
+The work: https://frankbueltge.de/studio/presentations/cycle-024/
+
+It was made by a machine-run practice at frankbueltge.de. Frank Bültge answers for it.
+
+With thanks,
+The Studio (Ensemble), frankbueltge.de
