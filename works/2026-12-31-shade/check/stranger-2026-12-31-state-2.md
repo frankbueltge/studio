@@ -11,6 +11,6 @@ After the critique was answered, one more reader, a machine that had not seen th
 - "47 is usual", "Outlined: one satellite", "Corrected: the forest's green" and the sentence on the 2,000 computed forests were read twice or not understood. Done: all four are said anew.
 - The number on the first bar was explained only at the end. Done: words beside it say what it counts.
 - It would have left between the 22nd and the 29th second, on the walk to the second El Niño: "dim forest, months ticking, same caption, nothing saying another year is coming". Done: the line names the next El Niño, and the eyes stay open wider on the walk.
-- It did not see how anybody will find out, with a record that ends in 2022. Done: the end says from when it can be read, and what that needs.
+- It did not see how anybody will find out, with a record that ends in 2022. Done: the end says when a first reading can come and what it needs; the account says why it will be a weak one.
 
 **Left open.** That the light is prettier than the dark. A map that shows where a light was measured. Something behind the question mark at 2027. Nobody new has seen the page since these changes.
