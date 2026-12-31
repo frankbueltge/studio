@@ -2,7 +2,7 @@
 python3 year_chance.py <rain.npz> <nothing.npz>      adds "chance" to years.json and writes made-years.npz: of 100 lights opened in a year July to June, how many stood in the third month; 2,000 forests x 25 years, in hundredths. Needs numpy."""
 import sys, json, pathlib; import numpy as np
 HERE = pathlib.Path(__file__).parent; J = HERE.parent / "years.json"; d = json.loads(J.read_text()); Y = list(d["lights"]); own = np.array([d["lights"][y]["month 3"] for y in Y]); i, j, k = (Y.index(y) for y in ("1997/98", "2009/10", "2015/16"))
-rise = own[k] - own[i]; assert own[i] == own.min() and own[k] == own.max(); out, keep = {}, {}
+rise = round(own[k] - own[i], 2) - 1e-9; assert own[i] == own.min() and own[k] == own.max(); out, keep = {}, {}
 for name, f in zip(("rain", "nothing"), sys.argv[1:3]):
     z = np.load(f); assert [int(y) for y in z["years"]] == [int(y[:4]) for y in Y]; R = z["read"][:, :, 2].astype(float); keep[name] = np.round(R * 100).astype(np.uint16); R = keep[name] / 100; up = R[:, k] - R[:, i]          # columns: gaps opened, then months 2 to 6
     far = np.array([max(r[b] - r[:b].min() for b in range(1, len(Y))) for r in R])                        # the largest rise from any year to any later one
