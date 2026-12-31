@@ -530,7 +530,12 @@
     "places": 6399,
     "down, of 100": 43.6,
     "back by the end of the year after, of 100 that were down": 39.1,
-    "back over the whole year after": 36.4
+    "back over the whole year after": 36.4,
+    "rain of the year, against the two before, %": -17.3,
+    "rain of the year after": 2.2,
+    "the rain returned, of 100 that were down": 66.8,
+    "back where the rain returned": 39.2,
+    "back where it did not": 38.8
    },
    "2016/17": {
     "places": 6399,
@@ -634,7 +639,12 @@
     "places": 4581,
     "down, of 100": 17.8,
     "back by the end of the year after, of 100 that were down": 73.7,
-    "back over the whole year after": 48.2
+    "back over the whole year after": 48.2,
+    "rain of the year, against the two before, %": -17.3,
+    "rain of the year after": 2.2,
+    "the rain returned, of 100 that were down": 73.8,
+    "back where the rain returned": 72.4,
+    "back where it did not": 77.5
    },
    "2016/17": {
     "places": 4754,
@@ -666,6 +676,48 @@
     "back by the end of the year after, of 100 that were down": 62.8,
     "back over the whole year after": 48.2
    }
+  }
+ },
+ "chance": {
+  "what": "forests of 2,000 whose lights of the third month do what the measured ones do",
+  "the measured rise, 1997/98 to 2015/16": 29.69,
+  "rain": {
+   "of": 2000,
+   "rise as much from 1997/98 to 2015/16": 1,
+   "and with 2009/10 between the two": 1,
+   "rise as much from any year to any later one": 92,
+   "as few in 1997/98": 82,
+   "as many in 2015/16": 8,
+   "middle forest in the three years": [
+    27.1,
+    27.1,
+    27.5
+   ],
+   "rise, 5, 50, 95 %, largest": [
+    -13.8,
+    0.3,
+    15.0,
+    31.0
+   ]
+  },
+  "nothing": {
+   "of": 2000,
+   "rise as much from 1997/98 to 2015/16": 1,
+   "and with 2009/10 between the two": 1,
+   "rise as much from any year to any later one": 100,
+   "as few in 1997/98": 67,
+   "as many in 2015/16": 3,
+   "middle forest in the three years": [
+    27.7,
+    27.1,
+    27.7
+   ],
+   "rise, 5, 50, 95 %, largest": [
+    -14.1,
+    -0.0,
+    13.9,
+    30.2
+   ]
   }
  }
 }

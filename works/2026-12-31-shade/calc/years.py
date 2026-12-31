@@ -1,10 +1,10 @@
 """SHADE, the El Niño years: RULE-2.md, asked of the measured forest and of made ones.
-python3 years.py <the Field's folder> measured <out.json>            the lights of every year July to June; the water of the year after, place by place
+python3 years.py <the Field's folder> measured <out.json> <rain-2017.npz>   the lights of every year July to June; the water of the year after, place by place (year_chance.py adds the computed forests)
 python3 years.py <the Field's folder> rain|nothing <out.npz> [2000]  the same forests as in chance.py (same seeds), read by years July to June
 Needs numpy and numba. The Field's folder: artifacts/cycle-025/does-it-come-back, commit 3da201f."""
 import sys, re, json, base64, pathlib, time
 sys.dont_write_bytecode = True
-FIELD, WHAT, OUT = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3]); N = int(sys.argv[4]) if len(sys.argv) > 4 else 2000
+FIELD, WHAT, OUT = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3]); N = int(sys.argv[4]) if sys.argv[2] != "measured" and len(sys.argv) > 4 else 2000
 sys.path.insert(0, str(FIELD)); sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import numpy as np, forest119 as f, gaps as g
 from numba import njit, prange
@@ -68,7 +68,7 @@ out["the first rule's now, without the gaps opened from July 2015 on"] = s(g.mon
 
 def water(name, first, unit):
     q = np.load(FIELD / f"data120/water-{name}.npz")["vod"]; return np.where(q == -32768, np.nan, q / unit), first
-rain = np.load(FIELD / "data119/rain.npz")["mm"] / 10.0, 1986 * 12            # January 1986 to December 2016
+rain = np.concatenate([np.load(FIELD / "data119/rain.npz")["mm"], np.load(sys.argv[4])["mm"]], 1) / 10.0, 1986 * 12            # January 1986 to December 2016, and to June 2017 (rain_now.py)
 RECORDS = {"Ku band, one to four satellites": (*water("raw", 1991 * 12, 1e4), [(1991 * 12, 2017 * 12 - 1)]),
            "X band, afternoon": (*water("afternoon", 2002 * 12 + 6, 5000), [(2002 * 12 + 6, 2011 * 12 + 8), (2012 * 12 + 7, 2022 * 12 + 11)]),
            "X band, night": (*water("night", 2002 * 12 + 6, 5000), [(2002 * 12 + 6, 2011 * 12 + 8), (2012 * 12 + 7, 2022 * 12 + 11)])}
